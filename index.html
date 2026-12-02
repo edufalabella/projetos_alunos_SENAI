@@ -7,52 +7,76 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1F8;--surface:#fff;--ink:#101936;--muted:#56608A;--line:#D5DBEE;--accent:#E63946;--chip:#E3E8F6}
+:root{--bg:#EEF1F8;--surface:#fff;--ink:#101936;--muted:#56608A;--line:#D5DBEE;--accent:#D62839;--chip:#E3E8F6}
 @media (prefers-color-scheme:dark){:root{--bg:#0D1230;--surface:#161C42;--ink:#F1F3FF;--muted:#A3ACD6;--line:#2A3266;--accent:#FF5A67;--chip:#232B5C}}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.55;padding:env(safe-area-inset-top) 0 40px}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 header{padding:64px 0 28px}
-header h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+header h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.03em;max-width:13ch}
 header h1 span{color:var(--accent)}
 header p{margin-top:18px;max-width:56ch;color:var(--muted);font-size:1.15rem}
 .stats{display:flex;gap:36px;margin-top:30px;flex-wrap:wrap}
 .stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:2.4rem;font-weight:800}
 .stats small{color:var(--muted);font-size:.95rem}
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--line)}
 .tools .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .tools input{flex:1 1 220px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+#filtros{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-size:.95rem;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 section.periodo{margin-top:48px}
 section.periodo>h2{font-size:1.9rem;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 section.periodo>h2 small{font-family:Figtree,sans-serif;font-weight:500;color:var(--muted);font-size:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:18px;align-items:start}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card .top{background:var(--c);color:#101936;padding:14px 16px 12px}
-.card .top h3{font-size:1.3rem;font-weight:800}
+.card .top{background:var(--c);color:#101936;padding:16px 16px 14px}
+.card .top h3{font-size:1.35rem;font-weight:800}
 .card .top p{margin-top:4px;font-weight:500;font-size:.88rem;line-height:1.4}
-.card .body{padding:12px 16px 14px;display:flex;flex-direction:column;gap:10px}
-.mais h4{font-size:.88rem;margin:12px 0 2px}.mais h4:first-child{margin-top:8px}
+.card .body{padding:14px 16px 14px;display:flex;flex-direction:column;gap:14px}
 .card .body p{color:var(--muted);font-size:.92rem}
+.rotulo{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+/* equipe */
+.equipe{list-style:none;padding:0;display:grid;gap:6px}
+.aluno{display:flex;align-items:center;gap:10px;font-size:.9rem}
+.aluno i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#101936;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.7rem}
+.aluno span{flex:1;min-width:0}
+.gh{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--ink);background:var(--chip);border-radius:999px;padding:4px 10px 4px 8px;text-decoration:none}
+.gh:hover{background:var(--ink);color:var(--bg)}
+.gh svg{width:14px;height:14px;fill:currentColor}
+.sem-gh{font-size:.75rem;color:var(--muted);font-style:italic}
+/* apresentação */
+.apres{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.apres strong{font-size:.92rem;display:block}
+.apres small{color:var(--muted);font-size:.8rem}
+.btn{border:0;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:.9rem;padding:9px 16px;border-radius:999px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.apres.vazia{border-style:dashed;color:var(--muted);font-size:.88rem}
+/* detalhes */
 details{border-top:1px dashed var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:700;font-size:.92rem;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;font-size:1.3rem;line-height:1}
 details[open] summary::after{content:"−"}
+.mais h4{font-size:.88rem;margin:12px 0 2px}.mais h4:first-child{margin-top:8px}
 details ul{padding-left:20px;margin-top:4px;color:var(--muted);font-size:.92rem}
 details li{margin-bottom:4px}
-.alunos{display:flex;flex-wrap:wrap;gap:6px}
-.aluno{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:3px 10px 3px 3px;font-size:.8rem}
-.aluno i{width:22px;height:22px;border-radius:50%;background:var(--c);color:#101936;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.65rem}
-.vazio{font-size:.9rem;color:var(--muted);font-style:italic}
-.rodape{margin-top:auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.rodape{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
 .rodape a{color:var(--accent);font-weight:700}
 .nada{margin-top:40px;color:var(--muted)}
 footer{margin-top:64px;color:var(--muted);font-size:.9rem}
-@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-3px)}}
+/* janela da apresentação */
+dialog{border:0;border-radius:16px;padding:0;width:min(1000px,94vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(8,12,34,.72)}
+.dlg-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dlg-top h3{font-size:1.2rem}
+.dlg-top div{display:flex;gap:14px;align-items:center}
+.dlg-top a{color:var(--accent);font-weight:700;font-size:.88rem}
+.dlg-top button{border:1px solid var(--line);background:none;color:var(--ink);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.dlg-frame{aspect-ratio:16/9;width:100%;border:0;display:block;background:#000}
+.dlg-nota{padding:10px 18px;color:var(--muted);font-size:.82rem}
 </style>
 </head>
 <body>
@@ -70,25 +94,33 @@ footer{margin-top:64px;color:var(--muted);font-size:.9rem}
 <main class="wrap" id="lista"></main>
 <div class="wrap"><footer>Para adicionar um projeto novo, copie um bloco da lista PROJETOS no começo do script deste arquivo.</footer></div>
 
+<dialog id="dlg" aria-labelledby="dlgTitulo">
+  <div class="dlg-top"><h3 id="dlgTitulo"></h3><div><a id="dlgLink" href="#" target="_blank" rel="noopener">Abrir em nova aba</a><button type="button" id="dlgFechar" aria-label="Fechar">×</button></div></div>
+  <iframe id="dlgFrame" class="dlg-frame" title="Apresentação do projeto" allowfullscreen loading="lazy"></iframe>
+  <p class="dlg-nota">Se a apresentação não aparecer aqui, use "Abrir em nova aba". Alguns sites não permitem ser exibidos dentro de outra página.</p>
+</dialog>
+
 <script>
 /* ==========================================================================
    COMO ATUALIZAR (a cada semestre):
    1. Copie um bloco { ... } da lista PROJETOS abaixo e cole no final.
    2. Troque os textos: nome, ano, termo, descrições e alunos.
    3. Salve e abra o arquivo no navegador. A página se organiza sozinha.
+
+   ALUNOS: use A("Nome do aluno", "usuario-do-github")
+     - o GitHub pode ser só o usuário (ex.: "sizew") ou o endereço completo
+     - se o aluno ainda não tem GitHub, escreva só A("Nome do aluno")
+
+   APRESENTAÇÃO (campo apresentacao): cole o endereço do material.
+     Funciona com Google Slides, Google Drive (PDF ou vídeo), YouTube,
+     Canva ou qualquer link/PDF. Deixe "" se ainda não houver.
+
    Campos:
-     nome      nome do projeto
-     ano       ano em que foi feito (ex.: 2026)
-     termo     termo/semestre do curso (ex.: "4º termo")
-     cor       cor do cartão (código hexadecimal, ex.: "#7BC96F")
-     resumo    uma frase curta (aparece no cartão fechado)
-     problema  qual problema ele resolve
-     sobre     explicação completa do que o projeto é e faz
-     comoFunciona  lista de passos simples de como se usa
-     resultado o que foi alcançado e o que pode melhorar
-     alunos    lista de nomes (deixe [] se ainda não souber)
-     link      endereço do projeto (opcional, deixe "" se não houver)
+     nome, ano, termo, cor (hexadecimal), resumo, problema, sobre,
+     comoFunciona (lista de passos), resultado, alunos, apresentacao,
+     link (repositório ou site do projeto; "" se não houver)
    ========================================================================== */
+const A=(nome,github="")=>({nome,github});
 const PROJETOS = [
 {
   nome:"FilaZero", ano:2026, termo:"4º termo", cor:"#7BC96F",
@@ -97,7 +129,7 @@ const PROJETOS = [
   sobre:"O FilaZero é um site em que o aluno vê o cardápio da cantina, com preços e descrições, monta o pedido e escolhe o horário em que vai buscá-lo. Cada pedido recebe um código de retirada, que evita confusão na entrega. Do outro lado, a equipe da cantina tem um painel para acompanhar os pedidos, atualizar o andamento e também cadastrar, editar e excluir produtos do cardápio. O site funciona em celular, tablet e computador.",
   comoFunciona:["O aluno cria sua conta e entra no site.","Escolhe os lanches e confirma o pedido.","Seleciona o horário de retirada e recebe um código.","A cantina vê o pedido, prepara e atualiza o status.","O aluno vai até a cantina e retira com o código."],
   resultado:"Menos filas, menos atrasos dos alunos na volta do intervalo e pedidos mais organizados. Na prática, quem pega ônibus com trânsito pode comprar o lanche no caminho e só retirar ao chegar. Para o futuro, a equipe planeja notificações, relatórios e mais segurança no sistema.",
-  alunos:["Luiza T. Frazão","Maria E. Freitas","Ana C. Denobi","Rayka Dom Pedro"], link:""
+  alunos:[A("Luiza T. Frazão"),A("Maria E. Freitas"),A("Ana C. Denobi"),A("Rayka Dom Pedro")], apresentacao:"", link:""
 },
 {
   nome:"LookUp", ano:2026, termo:"4º termo", cor:"#FFB703",
@@ -106,7 +138,7 @@ const PROJETOS = [
   sobre:"O LookUp usa uma webcam e um modelo de inteligência artificial (visão computacional) para reconhecer pessoas e equipamentos de proteção, como capacete, luvas e máscara. Um site mostra as detecções em tempo real e exibe alertas quando alguém aparece com o equipamento incompleto. O projeto é voltado a gestores e responsáveis pela segurança do trabalho em empresas e escolas técnicas, e foi pensado também para o dia a dia das oficinas do SENAI.",
   comoFunciona:["A câmera do computador filma o ambiente em tempo real.","A inteligência artificial reconhece as pessoas e os equipamentos.","O sistema indica se o uso está correto ou incompleto.","O gestor recebe um alerta quando falta algum equipamento."],
   resultado:"A conferência dos EPIs deixa de ser um processo manual e passa a contar com tecnologia, ajudando a reduzir riscos em oficinas e ambientes de trabalho.",
-  alunos:["Isabelle Queiroz","Fernanda C. Rodrigues","Sarah Kohn","Isabelly Sofia D."], link:""
+  alunos:[A("Isabelle Queiroz"),A("Fernanda C. Rodrigues"),A("Sarah Kohn"),A("Isabelly Sofia D.")], apresentacao:"", link:""
 },
 {
   nome:"TechCampus", ano:2026, termo:"4º termo", cor:"#4CC9F0",
@@ -115,7 +147,7 @@ const PROJETOS = [
   sobre:"O TechCampus reúne em uma única plataforma os avisos, documentos e pedidos da AAPM. O aluno faz o pedido e paga (o pagamento é simulado, só para demonstração) e recebe um código de 6 dígitos. Esse código é digitado em um aplicativo de celular, que consulta o sistema e, estando tudo certo, manda a máquina de retirada liberar o produto, com luzes, som e um pequeno motor. Cada código só vale uma vez. Os administradores gerenciam contas, avisos, documentos, pedidos e confirmações de pagamento.",
   comoFunciona:["O aluno escolhe o produto no site e faz o pedido.","Conclui o pagamento (simulado) e recebe o código de 6 dígitos.","Digita o código no aplicativo do celular.","O sistema confere o código, o pagamento e o pedido.","A máquina libera o produto e o código deixa de valer."],
   resultado:"O fluxo completo funcionou em testes de bancada, do pedido no site até a máquina acionada, inclusive usando o celular como roteador. A equipe sugere, para o futuro, colocar o sistema na nuvem, usar pagamentos reais e registrar mais detalhes de auditoria.",
-  alunos:["Carina Cristina Teixeira de Souza","Felipe Chagas Machado","Giovanna Alves de Almeida","Gustavo Nunes da Silva"], link:""
+  alunos:[A("Carina Cristina Teixeira de Souza"),A("Felipe Chagas Machado"),A("Giovanna Alves de Almeida"),A("Gustavo Nunes da Silva")], apresentacao:"", link:""
 },
 {
   nome:"AetherTech", ano:2026, termo:"4º termo", cor:"#F78C6B",
@@ -124,7 +156,7 @@ const PROJETOS = [
   sobre:"O AetherTech é um portal em que os professores consultam a agenda e reservam salas do SENAI Guarulhos, como laboratórios, auditório, salas de informática e de reuniões. O pedido informa sala, data, horário e finalidade e só é confirmado depois que a coordenação aprova. O site mostra um calendário com os agendamentos, as salas livres e os pedidos pendentes. Na porta da sala, uma pequena tela com ESP32 informa se ela está livre e qual é o próximo agendamento.",
   comoFunciona:["O professor entra no site e solicita a reserva.","A coordenação analisa e aprova ou recusa o pedido.","O calendário mostra agendamentos e salas livres para todos.","A tela na porta atualiza sozinha a cada 10 segundos."],
   resultado:"Menos conflitos de horário entre turmas e um caminho mais rápido e organizado para reservar. A equipe pensa em avisar automaticamente o professor quando a reserva for aprovada e em criar um aplicativo mobile.",
-  alunos:["Henrique Duarte","Mariana Ayoub","Raphaela Felix","Yasmin Lopes"], link:""
+  alunos:[A("Henrique Duarte"),A("Mariana Ayoub"),A("Raphaela Felix"),A("Yasmin Lopes")], apresentacao:"", link:""
 },
 {
   nome:"Zyrax Lost", ano:2026, termo:"4º termo", cor:"#C77DFF",
@@ -133,7 +165,7 @@ const PROJETOS = [
   sobre:"O Zyrax Lost reúne em um só lugar os objetos perdidos e os encontrados, cada um com título, categoria, descrição, local, data e foto. O sistema compara os cadastros e, quando a semelhança passa de 70%, indica uma possível correspondência, ajudando a descobrir o dono. Também guarda o histórico dos itens devolvidos, gera QR Codes, controla o acesso por login e faz cópias de segurança dos dados. Pode ser usado por escolas, universidades, empresas e outros locais.",
   comoFunciona:["Quem perdeu ou encontrou um objeto cadastra no sistema, com foto.","O sistema compara os cadastros automaticamente.","Se a semelhança passar de 70%, mostra uma possível correspondência.","A devolução é registrada e fica no histórico."],
   resultado:"Um processo de achados e perdidos mais organizado, rápido e seguro. A equipe lembra que uma semelhança alta é uma sugestão, não a garantia de que seja o mesmo objeto.",
-  alunos:["Guilherme Barbosa Torres","Pietro Pardim Vieira","Nicolas Stekl Tordino","João Pedro Nascimento Ferreira"], link:""
+  alunos:[A("Guilherme Barbosa Torres"),A("Pietro Pardim Vieira"),A("Nicolas Stekl Tordino"),A("João Pedro Nascimento Ferreira")], apresentacao:"", link:""
 },
 {
   nome:"SENAI Patrimônio", ano:2026, termo:"4º termo", cor:"#2EC4B6",
@@ -142,7 +174,7 @@ const PROJETOS = [
   sobre:"A Secretaria cadastra professores, crachás e computadores e imprime etiquetas com QR Code para colar nos monitores. Na aula, o professor aproxima o crachá do leitor e abre o turno da sala. O aluno aponta o celular para o QR Code do monitor e digita o nome, sem instalar nenhum aplicativo, e o computador fica vinculado a ele. O painel mostra tudo em tempo real e impede dois alunos no mesmo computador. No fim, o professor passa o crachá de novo e o histórico é gravado com início e fim.",
   comoFunciona:["A Secretaria cadastra professores e computadores e imprime os QR Codes.","O professor passa o crachá e inicia o turno.","Cada aluno lê o QR Code do seu computador e informa o nome.","O painel mostra quem está em cada máquina, em tempo real.","O professor passa o crachá de novo e o histórico é salvo."],
   resultado:"O piloto na sala de informática funcionou do início ao fim e passou em 18 de 18 testes automáticos. Como próximos passos, a equipe sugere identificar o aluno de forma oficial, ampliar para outros laboratórios e gerar relatórios.",
-  alunos:["Felipe Santos Silva","Otávio Silva Garbin","Gabriel Viana dos Reis","Eduardo Gandra"], link:"https://github.com/sizew/SenaiPatrimonio"
+  alunos:[A("Felipe Santos Silva"),A("Otávio Silva Garbin"),A("Gabriel Viana dos Reis"),A("Eduardo Gandra")], apresentacao:"", link:"https://github.com/sizew/SenaiPatrimonio"
 },
 {
   nome:"Smart Stock", ano:2026, termo:"4º termo", cor:"#FF6B9D",
@@ -151,7 +183,7 @@ const PROJETOS = [
   sobre:"Cada notebook do carrinho recebe uma etiqueta RFID ligada ao número de patrimônio. Ao aproximar a etiqueta do leitor, o sistema identifica o notebook e alterna entre retirada e devolução, anotando quem fez e a hora. O painel mostra o total, os disponíveis e os em uso, com alerta quando restam poucos. Há perfis de administrador e professor, login por matrícula e histórico com filtros e exportação em CSV. O sistema também pode ser instalado como aplicativo em um tablet.",
   comoFunciona:["O administrador cadastra cada notebook com patrimônio e etiqueta.","O professor entra no sistema.","Aproxima a etiqueta do leitor: o sistema registra retirada ou devolução.","O painel atualiza a disponibilidade e o histórico."],
   resultado:"Nos testes com o carrinho do SENAI foram cadastrados 12 notebooks, registradas 12 movimentações e as 8 retiradas e devoluções do teste funcionaram. A equipe planeja usar o servidor do SENAI, ampliar para mais carrinhos e integrar uma tranca automática.",
-  alunos:["Kauã Teles","Lucas Gabriel","Ana Julia","Henrique Silva"], link:"https://github.com/KauaTeles7/ProjetoFinalPronto"
+  alunos:[A("Kauã Teles"),A("Lucas Gabriel"),A("Ana Julia"),A("Henrique Silva")], apresentacao:"", link:"https://github.com/KauaTeles7/ProjetoFinalPronto"
 },
 {
   nome:"Sistema de BO SENAI", ano:2026, termo:"4º termo", cor:"#5B8DEF",
@@ -160,7 +192,7 @@ const PROJETOS = [
   sobre:"É um boletim de ocorrências digital para o SENAI. As pessoas entram com e-mail e senha e registram a ocorrência de forma padronizada. O sistema guarda o status e o histórico, direciona cada demanda ao responsável e ajuda a controlar prazos e soluções. Um bot do Telegram envia avisos, e um dispositivo ESP32 mostra mensagens a quem entra na sala. É preciso estar conectado à internet para registrar ou acompanhar as ocorrências.",
   comoFunciona:["O usuário entra no site com e-mail e senha.","Registra a ocorrência de forma padronizada.","O sistema guarda tudo e acompanha o status.","O bot do Telegram envia avisos e o ESP32 mostra a mensagem na sala."],
   resultado:"A equipe entregou o projeto proposto, incluindo a conexão com o bot do Telegram, sem erros encontrados. O objetivo é melhorar a comunicação entre as áreas, reduzir a perda de informações e dar mais transparência à gestão dos problemas.",
-  alunos:["Arthur Marques Duarte Silva","André Gustavo Pavanelli","João Vitor Ulisses Bacurau","Matheus Lopes Ferreira"], link:""
+  alunos:[A("Arthur Marques Duarte Silva"),A("André Gustavo Pavanelli"),A("João Vitor Ulisses Bacurau"),A("Matheus Lopes Ferreira")], apresentacao:"", link:""
 }
 ];
 
@@ -168,16 +200,30 @@ const PROJETOS = [
 const $=s=>document.querySelector(s);
 const iniciais=n=>n.split(" ").filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
+const ghUrl=g=>{g=String(g||"").trim().replace(/^@/,"");return !g?"":/^https?:\/\//i.test(g)?g:"https://github.com/"+g};
+const ghNome=u=>u.replace(/^https?:\/\/(www\.)?github\.com\//i,"").replace(/\/$/,"");
+/* transforma o link colado no formato que pode ser exibido dentro da página */
+function embed(u){
+  let m;
+  if((m=u.match(/docs\.google\.com\/presentation\/d\/([\w-]+)/)))return `https://docs.google.com/presentation/d/${m[1]}/embed`;
+  if((m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)))return `https://drive.google.com/file/d/${m[1]}/preview`;
+  if((m=u.match(/youtu\.be\/([\w-]+)/))||(m=u.match(/youtube\.com\/watch\?v=([\w-]+)/)))return `https://www.youtube.com/embed/${m[1]}`;
+  return u;
+}
 let anoAtivo="todos";
 
-function card(p){
-  const alunos=p.alunos.length
-    ? `<div class="alunos">${p.alunos.map(a=>`<span class="aluno"><i>${esc(iniciais(a))}</i>${esc(a)}</span>`).join("")}</div>`
-    : `<p class="vazio">Nomes dos alunos ainda não informados.</p>`;
+function card(p,i){
+  const eq=p.alunos.map(a=>{const u=ghUrl(a.github);
+    return `<li class="aluno"><i>${esc(iniciais(a.nome))}</i><span>${esc(a.nome)}</span>${u?`<a class="gh" href="${esc(u)}" target="_blank" rel="noopener" aria-label="GitHub de ${esc(a.nome)}">${GH}${esc(ghNome(u))}</a>`:`<span class="sem-gh">sem GitHub</span>`}</li>`}).join("");
+  const apres=p.apresentacao
+    ? `<div class="apres"><div><strong>Apresentação do projeto</strong><small>Slides ou vídeo feito pela equipe</small></div><button class="btn" type="button" data-apres="${i}">Assistir</button></div>`
+    : `<div class="apres vazia">A apresentação da equipe será publicada aqui.</div>`;
   return `<article class="card" style="--c:${p.cor}">
     <div class="top"><h3>${esc(p.nome)}</h3><p>${esc(p.resumo)}</p></div>
     <div class="body">
-      ${alunos}
+      ${apres}
+      <div><div class="rotulo">Equipe e GitHub</div><ul class="equipe">${eq||'<li class="sem-gh">Nomes ainda não informados.</li>'}</ul></div>
       <details><summary>Ler a explicação completa</summary>
         <div class="mais">
           <h4>O problema</h4><p>${esc(p.problema)}</p>
@@ -192,20 +238,20 @@ function card(p){
 
 function render(){
   const q=$("#busca").value.trim().toLowerCase();
-  const lista=PROJETOS.filter(p=>(anoAtivo==="todos"||p.ano==anoAtivo)&&
-    (!q||[p.nome,p.resumo,p.problema,p.termo,...p.alunos].join(" ").toLowerCase().includes(q)));
+  const lista=PROJETOS.map((p,i)=>({p,i})).filter(({p})=>(anoAtivo==="todos"||p.ano==anoAtivo)&&
+    (!q||[p.nome,p.resumo,p.problema,p.termo,...p.alunos.flatMap(a=>[a.nome,a.github])].join(" ").toLowerCase().includes(q)));
   const grupos={};
-  lista.forEach(p=>{(grupos[p.ano+"|"+p.termo]=grupos[p.ano+"|"+p.termo]||[]).push(p)});
+  lista.forEach(o=>{const k=o.p.ano+"|"+o.p.termo;(grupos[k]=grupos[k]||[]).push(o)});
   const chaves=Object.keys(grupos).sort((a,b)=>b.localeCompare(a,"pt",{numeric:true}));
   $("#lista").innerHTML=chaves.length?chaves.map(k=>{
     const [ano,termo]=k.split("|");
-    return `<section class="periodo"><h2>${ano} <small>${esc(termo)} · ${grupos[k].length} ${grupos[k].length>1?"projetos":"projeto"}</small></h2><div class="grid">${grupos[k].map(card).join("")}</div></section>`;
+    return `<section class="periodo"><h2>${ano} <small>${esc(termo)} · ${grupos[k].length} ${grupos[k].length>1?"projetos":"projeto"}</small></h2><div class="grid">${grupos[k].map(o=>card(o.p,o.i)).join("")}</div></section>`;
   }).join(""):`<p class="nada">Nenhum projeto encontrado. Tente outra busca.</p>`;
 }
 
 function iniciar(){
   const anos=[...new Set(PROJETOS.map(p=>p.ano))].sort((a,b)=>b-a);
-  const alunos=new Set(PROJETOS.flatMap(p=>p.alunos));
+  const alunos=new Set(PROJETOS.flatMap(p=>p.alunos.map(a=>a.nome)));
   const termos=new Set(PROJETOS.map(p=>p.ano+p.termo));
   $("#stats").innerHTML=`<div><b>${PROJETOS.length}</b><small>projetos</small></div><div><b>${termos.size}</b><small>${termos.size>1?"semestres":"semestre"}</small></div><div><b>${alunos.size}</b><small>alunos identificados</small></div>`;
   const f=$("#filtros");
@@ -216,6 +262,20 @@ function iniciar(){
     f.appendChild(b);
   });
   $("#busca").addEventListener("input",render);
+  /* janela da apresentação */
+  const dlg=$("#dlg");
+  $("#lista").addEventListener("click",e=>{
+    const b=e.target.closest("[data-apres]");if(!b)return;
+    const p=PROJETOS[b.dataset.apres];
+    $("#dlgTitulo").textContent="Apresentação · "+p.nome;
+    $("#dlgLink").href=p.apresentacao;
+    $("#dlgFrame").src=embed(p.apresentacao);
+    dlg.showModal();
+  });
+  const fechar=()=>{dlg.close();$("#dlgFrame").src="about:blank"};
+  $("#dlgFechar").onclick=fechar;
+  dlg.addEventListener("click",e=>{if(e.target===dlg)fechar()});
+  dlg.addEventListener("cancel",()=>{$("#dlgFrame").src="about:blank"});
   render();
 }
 iniciar();
